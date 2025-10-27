@@ -1,0 +1,167 @@
+.experience {
+  background: linear-gradient(135deg, #FFB800, #FF8800);
+  color: #1a1a1a;
+  position: relative;
+  overflow: hidden;
+}
+
+.experience::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="rgba(26,26,26,0.1)"/></svg>') repeat;
+  background-size: 50px 50px;
+  opacity: 0.5;
+}
+
+.experience-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.experience h2 {
+  font-size: 18px;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin-bottom: 10px;
+  font-weight: 600;
+  opacity: 0.8;
+}
+
+.experience h3 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  margin-bottom: 24px;
+  line-height: 1.2;
+}
+
+.experience .highlight {
+  color: #1a1a1a;
+  text-shadow: 2px 2px 0 rgba(255, 255, 255, 0.3);
+}
+
+.experience p {
+  color: #1a1a1a;
+  font-size: 16px;
+  line-height: 1.8;
+  margin-bottom: 32px;
+  opacity: 0.9;
+}
+
+.experience-features {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 32px;
+}
+
+.experience-features li {
+  color: #1a1a1a;
+  font-size: 16px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  opacity: 0.9;
+  transform: translateX(-20px);
+  animation: slideIn 0.8s ease forwards;
+}
+
+.experience-features li:nth-child(1) { animation-delay: 0.1s; }
+.experience-features li:nth-child(2) { animation-delay: 0.2s; }
+.experience-features li:nth-child(3) { animation-delay: 0.3s; }
+.experience-features li:nth-child(4) { animation-delay: 0.4s; }
+
+@keyframes slideIn {
+  to {
+    transform: translateX(0);
+  }
+}
+
+.visual-card {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+  transform: rotate(-3deg);
+  transition: transform 0.5s ease;
+}
+
+.visual-card:hover {
+  transform: rotate(0deg) scale(1.05);
+}
+
+.visual-card img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  display: block;
+}
+
+.card-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+  padding: 40px 30px 30px;
+  transform: translateY(100%);
+  transition: transform 0.5s ease;
+}
+
+.visual-card:hover .card-overlay {
+  transform: translateY(0);
+}
+
+.card-content h4 {
+  color: #FFB800;
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.card-content p {
+  color: #ffffff;
+  font-size: 14px;
+  margin: 0;
+  opacity: 0.9;
+}
+
+@media (max-width: 1024px) {
+  .experience-content {
+    gap: 60px;
+  }
+}
+
+@media (max-width: 768px) {
+  .experience-content {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    text-align: center;
+  }
+  
+  .visual-card {
+    transform: none;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+  
+  .visual-card:hover {
+    transform: scale(1.02);
+  }
+  
+  .visual-card img {
+    height: 300px;
+  }
+  
+  .experience-features {
+    text-align: left;
+    max-width: 400px;
+    margin: 0 auto 32px;
+  }
+}

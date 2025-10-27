@@ -1,0 +1,207 @@
+.chef {
+  background: linear-gradient(135deg, #2d2d2d 0%, #1a1a1a 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.chef::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 30% 70%, rgba(255, 184, 0, 0.1) 0%, transparent 50%);
+}
+
+.chef-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.chef-image {
+  position: relative;
+}
+
+.image-container {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+}
+
+.image-container img {
+  width: 100%;
+  height: 600px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.image-container:hover img {
+  transform: scale(1.05);
+}
+
+.chef-badge {
+  position: absolute;
+  top: 30px;
+  right: 30px;
+  background: rgba(255, 184, 0, 0.95);
+  backdrop-filter: blur(10px);
+  padding: 15px 20px;
+  border-radius: 15px;
+  transform: rotate(5deg);
+  transition: transform 0.3s ease;
+}
+
+.chef-badge:hover {
+  transform: rotate(0deg) scale(1.05);
+}
+
+.badge-content {
+  text-align: center;
+}
+
+.badge-text {
+  display: block;
+  color: #1a1a1a;
+  font-weight: 700;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 5px;
+}
+
+.stars {
+  font-size: 14px;
+  line-height: 1;
+}
+
+.chef-info h2 {
+  font-size: 18px;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: #FFB800;
+  margin-bottom: 10px;
+}
+
+.chef-info h3 {
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  margin-bottom: 10px;
+}
+
+.highlight {
+  color: #FFB800;
+}
+
+.chef-title {
+  color: #cccccc;
+  font-size: 16px;
+  font-style: italic;
+  margin-bottom: 30px;
+  opacity: 0.9;
+}
+
+.chef-description {
+  font-size: 16px;
+  line-height: 1.8;
+  color: #cccccc;
+  margin-bottom: 40px;
+}
+
+.chef-achievements {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  margin-bottom: 40px;
+  padding: 30px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.achievement {
+  text-align: center;
+}
+
+.achievement h4 {
+  font-size: 2rem;
+  color: #FFB800;
+  margin-bottom: 5px;
+  font-weight: 800;
+}
+
+.achievement p {
+  font-size: 14px;
+  color: #cccccc;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+blockquote {
+  font-size: 18px;
+  font-style: italic;
+  color: #ffffff;
+  line-height: 1.6;
+  margin: 0 0 40px;
+  padding-left: 30px;
+  border-left: 4px solid #FFB800;
+  position: relative;
+}
+
+blockquote::before {
+  content: '"';
+  font-size: 60px;
+  color: #FFB800;
+  position: absolute;
+  left: -15px;
+  top: -10px;
+  line-height: 1;
+  opacity: 0.5;
+}
+
+@media (max-width: 1024px) {
+  .chef-content {
+    gap: 60px;
+  }
+  
+  .image-container img {
+    height: 500px;
+  }
+}
+
+@media (max-width: 768px) {
+  .chef-content {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    text-align: center;
+  }
+  
+  .chef-image {
+    order: 2;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+  
+  .chef-info {
+    order: 1;
+  }
+  
+  .image-container img {
+    height: 400px;
+  }
+  
+  .chef-achievements {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  blockquote {
+    padding-left: 20px;
+    text-align: left;
+  }
+}
